@@ -1,11 +1,12 @@
 {
   "policy": "blog-only cannot modify protected files",
   "protected": {
-    "_headers": "05f0fafa4fbe2cd58966a12bd603f2c3a16239d88107dc345b63b7a6bce67884",
-    "_redirects": "60fcd6a45ee15a0f74920979cd46e6fd34fd2c1c081185d12a57b64f0d1bccae",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "56ceb05457503549051c1a5f6187e3bd.txt": "c643d90d0b929d1605d667c2a81a29f3de5f169577fa924b3c572e9f776284f6",
+    "_headers": "05f0fafa4fbe2cd58966a12bd603f2c3a16239d88107dc345b63b7a6bce67884",
+    "_redirects": "60fcd6a45ee15a0f74920979cd46e6fd34fd2c1c081185d12a57b64f0d1bccae",
     "after-yattotte.html": "0c83e29496f20ca89ec7c41050b73f98f2ffd496e46cab7e44b4c210eda2f962",
+    "app-ads.txt": "f7e7e9cf5ef976654f4b2b43b2468e5c8f8d7df9da35bac74c880012fb488ae4",
     "assets/after-yattotte-cover.jpg": "ef67b68d6eac1226fde40347dda822941f329fd4af492e07459dad8665614fe0",
     "assets/sca-lang.js": "6e369423cccb61816949ca66856338e27a8131b40480502c2fba5de83a740129",
     "assets/tanuki-fortune-sleep.webp": "95f24dd9349d2a5346edb0dfebf68a386154c302a306c212cbeb8961a217a65d",
@@ -259,6 +260,7 @@
     "support.html": "acf9e48802d0fe92deaad5cde17c1e7ea2d8c1bf3df14b47efa793f9fa06dffe",
     "tanuki-chronicle.html": "8be9f72b0c87373319941c071fa9becfb6a62e2c2f96cb9f680fe79662b16352",
     "tanuki-fortune.html": "a9c288a133224d38cb083480120d4ffbbc88fa5e231a895c088dd89bdf119c1b",
+    "tanuki-ramen-android-privacy.html": "b4d91dcf28e0ac20474b87a659ba3a2d7dbc1700f29020fb87258fb236fa628f",
     "tanuki-security-android-privacy.html": "0000e413a098ccdaa640619f50e332d06b51ba6847c9e4243216753d6b3ce0d4",
     "tanuki-security.html": "f0d06ac5c805c77fd8839a902afabec18243f0bd645a4b05c08461870b3c5e61",
     "tanuki-site-privacy.html": "d4f69ec164aa7f06488bd55135968927c86b582d0b2e3bcedb2eeb013f1e75f1",
