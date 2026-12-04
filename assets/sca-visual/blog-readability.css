@@ -1,0 +1,27 @@
+/* Blog article readability only. Retain every layout, image and background. */
+body.sca-subpage.sca-reader[class*="sca-page-blog-"] main :is(p,li,dt,dd,blockquote,.lede,.ending,.punch) {
+  color:#2b332f !important;
+}
+body.sca-subpage.sca-reader[class*="sca-page-blog-"] main :is(strong,b) {
+  color:inherit !important;
+}
+body.sca-subpage.sca-reader[class*="sca-page-blog-"] main :is(.muted,.small,.mini,figcaption,.caption,.meta,time,small) {
+  color:#52635b !important;
+}
+body.sca-subpage.sca-reader[class*="sca-page-blog-"] .sca-hero .kicker {
+  color:#394f46 !important;
+}
+/* The existing Android instructions use a dark background, so retain light lettering there. */
+body.sca-page-blog-android-security-settings-check main .path,
+body.sca-page-blog-android-security-settings-check main .path :is(strong,b,span,code) {
+  color:#f7f6ef !important;
+}
+/* Don't change the colour of existing action buttons. */
+body.sca-subpage.sca-reader[class*="sca-page-blog-"] main :is(a.cta,a.button,a.btn) :is(strong,b) {
+  color:inherit !important;
+}
+
+body.sca-subpage.sca-reader.sca-page-blog-android-security-settings-check main p.path,
+body.sca-subpage.sca-reader.sca-page-blog-android-security-settings-check main p.path :is(strong,b,span,code) {
+  color:#f7f6ef !important;
+}

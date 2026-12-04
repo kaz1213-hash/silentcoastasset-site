@@ -1,41 +1,53 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="ChatGPTのProjectと会話をPCにローカル保存。差分バックアップ、保存したVaultの検索、OpenAI公式エクスポートとの比較に対応する、買い切り型Chrome拡張機能。">
-<link rel="canonical" href="https://silentcoastasset.com/project-vault">
-<meta property="og:type" content="website">
-<meta property="og:title" content="ChatGPTのProjectをPCにバックアップ | Project Vault">
-<meta property="og:description" content="Project単位で保存・差分バックアップ・Vault検索。月額なし、US$10買い切りのChrome拡張。">
-<meta property="og:url" content="https://silentcoastasset.com/project-vault">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Project Vault for ChatGPT","applicationCategory":"BrowserApplication","url":"https://silentcoastasset.com/project-vault","description":"Chrome extension for local ChatGPT Project backups, incremental archives, Vault search, and export comparison.","publisher":{"@type":"Organization","name":"Silent Coast Asset"},"offers":{"@type":"Offer","price":"10.00","priceCurrency":"USD","description":"One-time license; activate after Chrome Web Store installation"}}</script>
-<meta name="theme-color" content="#1E2427">
-<title>ChatGPTのProjectをローカル保存・バックアップ | Project Vault</title>
+
+
+
+
+
+
+
+
+
+
+
 <style>
+
 :root{--bg:#1E2427;--panel:#283035;--text:#F7F6F0;--muted:#BEC5C5;--accent:#DDE5E3;--line:rgba(255,255,255,.16)}
+
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Noto Sans JP","Yu Gothic",sans-serif;line-height:1.8}.page{min-height:100vh}.wrap{max-width:900px;margin:auto;padding:0 24px}
+
 nav{padding:22px 0;background:#171d20;border-bottom:1px solid var(--line)}.navin{display:flex;justify-content:space-between;align-items:center;gap:18px}.brand a{text-decoration:none;font-weight:800;color:var(--text)}
+
 .lang-switch-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}.lang-button{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 14px;font-weight:700;cursor:pointer}.switch-to-primary{display:none}
+
 .hero{padding:82px 0 64px;background:linear-gradient(135deg,#2b7081 0%,#194b60 48%,#102d3b 100%)}.eyebrow{font-size:12px;letter-spacing:.16em;font-weight:700;color:#EDF0EC}.hero h1{font-size:clamp(40px,7vw,68px);line-height:1.15;margin:12px 0 22px}.hero p{font-size:clamp(18px,2.5vw,22px);max-width:32em;color:#EDF0EC}
+
 .cta{display:inline-block;margin-top:18px;background:var(--accent);color:#17191b;text-decoration:none;padding:12px 18px;font-weight:700}.cta.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}
+
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.fact{border:1px solid rgba(255,255,255,.28);padding:7px 10px;font-size:13px}
+
 section{padding:58px 0;border-bottom:1px solid var(--line)}h2{font-size:clamp(28px,4vw,40px);margin:0 0 16px}.lead{color:var(--muted);max-width:38em}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}.card{background:var(--panel);padding:22px;border:1px solid var(--line)}.card h3{margin-top:0}.card p{color:var(--muted)}.small{font-size:13px;color:var(--muted)}
+
 .lang{display:none}.lang-ja{display:block}span.lang-ja{display:inline}
+
 #langSwitch:checked + .page .lang{display:none}#langSwitch:checked + .page .lang-en{display:block}#langSwitch:checked + .page span.lang-en{display:inline}#langSwitch:checked + .page .switch-to-secondary{display:none}#langSwitch:checked + .page .switch-to-primary{display:inline}
+
 footer{padding:28px 0;color:var(--muted);font-size:12px}
+
 @media(max-width:720px){.grid{grid-template-columns:1fr}.hero{padding-top:64px}.wrap{padding:0 20px}}
+
 </style>
-<script src="/assets/sca-lang.js" defer></script>
-</head>
-<body>
-<input class="lang-switch-input" id="langSwitch" type="checkbox" aria-label="Switch language">
-<div class="page">
-<nav><div class="wrap navin"><div class="brand"><a href="index.html">← Silent Coast Asset</a></div><label class="lang-button" for="langSwitch"><span class="switch-to-secondary">English</span><span class="switch-to-primary">日本語</span></label></div></nav>
-<header class="hero"><div class="wrap">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&amp;family=Noto+Serif+JP:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="/assets/sca-visual/sca-brand.css" rel="stylesheet"/><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="ChatGPTのProjectと会話をPCにローカル保存。差分バックアップ、保存したVaultの検索、OpenAI公式エクスポートとの比較に対応する、買い切り型Chrome拡張機能。" name="description"/><link href="https://silentcoastasset.com/project-vault" rel="canonical"/><meta content="website" property="og:type"/><meta content="ChatGPTのProjectをPCにバックアップ | Project Vault" property="og:title"/><meta content="Project単位で保存・差分バックアップ・Vault検索。月額なし、US$10買い切りのChrome拡張。" property="og:description"/><meta content="https://silentcoastasset.com/project-vault" property="og:url"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Project Vault for ChatGPT","applicationCategory":"BrowserApplication","url":"https://silentcoastasset.com/project-vault","description":"Chrome extension for local ChatGPT Project backups, incremental archives, Vault search, and export comparison.","publisher":{"@type":"Organization","name":"Silent Coast Asset"},"offers":{"@type":"Offer","price":"10.00","priceCurrency":"USD","description":"One-time license; activate after Chrome Web Store installation"}}</script><meta content="#1E2427" name="theme-color"/><title>ChatGPTのProjectをローカル保存・バックアップ | Project Vault</title><link rel="icon" type="image/svg+xml" href="/assets/sca-visual/favicon.svg"></head>
+<body class="sca-subpage sca-page-project-vault">
+<input aria-label="Switch language" class="lang-switch-input" id="langSwitch" type="checkbox"/>
+<div class="page"><div class="sca-chrome"><a class="sca-wordmark" href="/">Silent Coast<span>.</span></a><div aria-label="Site navigation" class="sca-navlinks" role="navigation"><a href="/#worlds"><span class="lang lang-ja">作品</span><span class="lang lang-en">Works</span></a><a href="/tanuki-store.html"><span class="lang lang-ja">製品</span><span class="lang lang-en">Products</span></a><a href="/media/"><span class="lang lang-ja">読み物</span><span class="lang lang-en">Journal</span></a><a href="/#about"><span class="lang lang-ja">会社</span><span class="lang lang-en">About</span></a><button aria-label="Switch to English" id="sca-lang" type="button">EN</button></div></div>
+<header class="hero sca-hero sca-hero-with-art"><div class="wrap sca-hero-wrap">
 <div class="lang lang-ja">
 <div class="eyebrow">PROJECT TANUKI / PROJECT VAULT</div>
-<h1>ChatGPTのProjectを、<br>PCにバックアップ。</h1>
+<h1>ChatGPTのProjectを、<br/>PCにバックアップ。</h1>
 <p>会話や添付ファイルをProject単位でローカル保存。差分バックアップや保存済みVaultの検索にも対応した、買い切り型Chrome拡張です。</p>
 <div class="facts"><span class="fact">Local-first</span><span class="fact">US$10 one-time</span><span class="fact">No subscription</span><span class="fact">Chrome extension</span></div>
 <a class="cta" href="/go/project-vault" target="_blank" rel="noopener noreferrer">Chrome Web StoreでProject Vaultを見る</a>
@@ -47,7 +59,7 @@ footer{padding:28px 0;color:var(--muted);font-size:12px}
 <div class="facts"><span class="fact">Local-first</span><span class="fact">US$10 one-time</span><span class="fact">No subscription</span><span class="fact">Chrome extension</span></div>
 <a class="cta" href="/go/project-vault" target="_blank" rel="noopener noreferrer">View Project Vault in the Chrome Web Store</a>
 </div>
-</div></header>
+<figure class="sca-art"><img alt="Project Vault / Chrome Web Store掲載画像" loading="eager" src="/assets/sca-visual/images/vault.jpg"/><figcaption>Project Vault / Chrome Web Store掲載画像</figcaption></figure></div></header>
 <section><div class="wrap">
 <div class="lang lang-ja">
 <h2>必要なときに、過去の会話へ戻れるように。</h2>
@@ -79,7 +91,7 @@ footer{padding:28px 0;color:var(--muted);font-size:12px}
 <div class="card"><h3>Search across archives</h3><p>Load Full Vault and Delta ZIP files on your PC, search across Projects and backup generations, compare with an official OpenAI export ZIP, and run diagnostics.</p></div>
 </div>
 </div>
-</div></section>
+<figure class="sca-article-visual sca-detail-visual"><img alt="Chrome Web Store掲載・差分バックアップ" decoding="async" loading="lazy" src="/assets/sca-visual/images/editorial/vault-incremental.jpg"/><figcaption>Chrome Web Store掲載・差分バックアップ</figcaption></figure></div></section>
 <section><div class="wrap">
 <div class="lang lang-ja">
 <h2>使い始めるまでの3ステップ</h2>
@@ -113,16 +125,16 @@ footer{padding:28px 0;color:var(--muted);font-size:12px}
 <div class="eyebrow">FROM ARCHIVE TO STORY</div>
 <h2>保存した会話を、次は物語へ。</h2>
 <p class="lead">Project Vaultは会話を残す道具。Tanuki Chronicleは、その大量の会話の中から、自分でも忘れていた物語を見つけて読み物にする道具です。Chronicleは単体でも利用できます。</p>
-<a class="cta secondary" href="tanuki-chronicle.html?lang=ja">Tanuki Chronicleを見る</a>
+<a class="cta secondary" href="/tanuki-chronicle.html?lang=ja">Tanuki Chronicleを見る</a>
 </div>
 <div class="lang lang-en">
 <div class="eyebrow">FROM ARCHIVE TO STORY</div>
 <h2>Save your conversations. Then turn them into a story.</h2>
 <p class="lead">Project Vault keeps the archive. Tanuki Chronicle turns that archive into a story-shaped Chronicle worth reading again. Chronicle also works on its own with supported archive formats.</p>
-<a class="cta secondary" href="tanuki-chronicle.html?lang=en">Learn more about Tanuki Chronicle</a>
+<a class="cta secondary" href="/tanuki-chronicle.html?lang=en">Learn more about Tanuki Chronicle</a>
 </div>
 </div></section>
-<footer><div class="wrap"><span class="lang lang-ja">Silent Coast Asset株式会社 / Project Tanuki</span><span class="lang lang-en">Silent Coast Asset Co., Ltd. / Project Tanuki</span></div></footer>
-</div>
-</body>
+<footer class="sca-legacy-footer"><div class="wrap"><span class="lang lang-ja">Silent Coast Asset株式会社 / Project Tanuki</span><span class="lang lang-en">Silent Coast Asset Co., Ltd. / Project Tanuki</span></div></footer>
+<div class="sca-footer"><div class="sca-footer-top"><div><a class="sca-wordmark" href="/">Silent Coast<span>.</span></a><p>Silent Coast Asset株式会社 / Project Tanuki</p></div><div class="sca-footer-links"><a href="/tanuki-store.html"><span class="lang lang-ja">製品一覧</span><span class="lang lang-en">Products</span></a><a href="/support.html"><span class="lang lang-ja">サポート</span><span class="lang lang-en">Support</span></a><a href="/blog/"><span class="lang lang-ja">ブログ</span><span class="lang lang-en">Blog</span></a><a href="mailto:support@silentcoastasset.com"><span class="lang lang-ja">お問い合わせ</span><span class="lang lang-en">Contact</span></a></div></div><div class="sca-footer-bottom"><span>© Silent Coast Asset株式会社 / Project Tanuki</span></div></div></div>
+<script defer="" src="/assets/sca-lang.js"></script><script src="/assets/sca-visual/language-bridge.js"></script></body>
 </html>
