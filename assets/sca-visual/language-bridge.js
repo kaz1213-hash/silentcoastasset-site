@@ -1,0 +1,6 @@
+(()=>{const sw=document.getElementById('langSwitch'),btn=document.getElementById('sca-lang'),home=document.getElementById('lang'),doc=document.documentElement;
+const key='sca-lang';const get=()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='ja'||q==='en')return q;try{return localStorage.getItem(key)==='en'?'en':'ja'}catch(e){return 'ja'}};
+function label(){if(btn){btn.textContent=doc.lang==='en'?'日本語':'EN';btn.setAttribute('aria-label',doc.lang==='en'?'日本語に切り替える':'Switch to English')}}
+if(sw&&btn){btn.addEventListener('click',()=>{sw.checked=!sw.checked;sw.dispatchEvent(new Event('change',{bubbles:true}));label()});document.addEventListener('sca-language-change',label);label()}
+if(home){const init=get();if(doc.lang!==init)home.click();function sync(){try{localStorage.setItem(key,doc.lang)}catch(e){}const v=new URL(location.href);v.searchParams.set('lang',doc.lang);history.replaceState(null,'',v.pathname+v.search+v.hash);home.setAttribute('aria-label',doc.lang==='en'?'日本語に切り替える':'Switch to English')}home.addEventListener('click',sync);if(new URLSearchParams(location.search).has('lang'))sync()}
+})();
