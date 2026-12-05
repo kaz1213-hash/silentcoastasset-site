@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('fs'),path=require('path'),http=require('http');
 const root=path.resolve(__dirname,'../public-build');
-const urls=['/','/media/','/media/story-0001/','/media/story-0002/','/media/story-0003/',
+const urls=['/','/tanuki-security-android.html','/tanuki-security-android-privacy.html','/media/','/media/story-0001/','/media/story-0002/','/media/story-0003/',
 '/media/comics/surfing-company/','/media/comics/bots-447/','/media/comics/newsletter-2043/',
 '/media/comics/aquarium-plants/','/blog/','/blog/447-visits-bots.html','/blog/got-it-x-spam-label.html',
 '/blog/approval-gate.html','/blog/butler-vs-dots.html','/blog/fx-university-to-tanuki-lab.html',
@@ -20,7 +20,17 @@ server.listen(0,'127.0.0.1',async()=>{
  let ok=r.status===200;
  if(u==='/media/')ok&&=['サーフィンしたかっただけやのに','447人も来たと思ったら、ボットだった','ONE STORY, MANY EXPRESSIONS'].every(x=>body.includes(x))&&!body.includes('STORY MAP');
  if(u==='/')ok&&=body.includes('タヌキ研究所で最近起きたこと')&&body.includes('/media/');
- if(u==='/')ok&&=body.includes('Clinic Cockpit Lite')&&body.includes('/support')&&body.includes('/fairvalue/');
+ if(u==='/')ok&&=body.includes('Clinic Cockpit Lite')&&body.includes('/support')&&body.includes('/fairvalue/')&&body.includes('/tanuki-security-android.html');
+ if(u==='/tanuki-security-android.html') {
+   ok&&=['jp.silentcoast.tanukisecurity','/tanuki-security-android-privacy.html','/assets/sca-visual/images/editorial/security-android.jpg','/assets/sca-visual/images/editorial/security-android-result.jpg','/assets/sca-visual/sca-brand.css','lang-ja','lang-en','rel="canonical"'].every(v=>body.includes(v));
+   ok&&=!body.includes('noindex');
+   for(const img of ['security-android.jpg','security-android-result.jpg']) ok&&=fs.existsSync(path.join(root,'assets/sca-visual/images/editorial',img));
+ }
+ if(u==='/tanuki-store.html') {
+   const reg=JSON.parse(fs.readFileSync(path.join(root,'commerce/products.json'),'utf8'));
+   const android=reg.products.filter(p=>p.id==='tanuki-security-android');
+   ok&&=android.length===1&&android[0].detail_url==='/tanuki-security-android.html'&&android[0].checkout_url_ja.includes('jp.silentcoast.tanukisecurity');
+ }
  if(u==='/support.html')ok&&=body.includes('Clinic Cockpit Lite')&&body.includes('support@silentcoastasset.com');
  if(u==='/clinic-cockpit-lite-support.html')ok&&=body.includes('9PND94F9CJNF')&&body.includes('ORCA')&&body.includes('support@silentcoastasset.com');
  if(u==='/media/comics/surfing-company/')ok&&=body.includes('サーフィンしたかっただけやのに')&&!body.includes('447人も来たと思ったら');
