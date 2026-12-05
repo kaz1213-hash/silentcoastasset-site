@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+
+
+
+
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#1e2427;color:#f7f6f0;font-family:system-ui,-apple-system,"Noto Sans JP","Yu Gothic",sans-serif;line-height:1.85;overflow-wrap:anywhere}
+
+main{max-width:780px;margin:auto;padding:32px 24px 56px}
+
+h1{font-size:clamp(26px,5vw,38px);line-height:1.4;margin:24px 0}
+
+h2{font-size:clamp(20px,4vw,24px);line-height:1.5;margin:36px 0 12px}
+
+p,li{font-size:16px}
+
+a{color:#a6e1ce;text-underline-offset:3px}
+
+a:focus-visible{outline:2px solid #a6e1ce;outline-offset:3px}
+
+.muted,footer{color:#bec5c5;font-size:14px}
+
+.path{padding:14px 16px;background:#293337;border-left:3px solid #a6e1ce}
+
+.product{margin:32px 0;padding:20px;border:1px solid #778582;border-radius:12px}
+
+.cta{display:inline-block;padding:10px 16px;background:#b8e4d3;color:#152b25;font-weight:700;border-radius:8px;text-decoration:none}
+
+footer{border-top:1px solid #778582;margin-top:40px;padding-top:20px}
+
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&amp;family=Noto+Serif+JP:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="/assets/sca-visual/sca-brand.css" rel="stylesheet"/><link href="/assets/sca-visual/blog-readability.css" rel="stylesheet"/>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>ホームページをオフラインで作る方法｜WindowsでHTMLを保存・確認してから公開する | Silent Coast Asset</title><meta content="インターネットに公開せずにWindowsでホームページを作る方法。メモ帳のHTMLサンプル、画像の相対パス、ZIP公開前の確認、Tanuki Siteの使い分け。" name="description"/><link href="https://silentcoastasset.com/blog/offline-website-html-guide.html" rel="canonical"/><link rel="icon" type="image/svg+xml" href="/assets/sca-visual/favicon.svg"></head>
+<body class="sca-subpage sca-page-blog-offline-website-html-guide sca-reader"><div class="sca-chrome"><a class="sca-wordmark" href="/">Silent Coast<span>.</span></a><div aria-label="Site navigation" class="sca-navlinks" role="navigation"><a href="/#worlds">作品</a><a href="/tanuki-store.html">製品</a><a href="/media/">読み物</a><a href="/#about">会社</a><span class="sca-language-fixed">JP</span></div></div><main>
+<nav><a href="/">Silent Coast Asset</a> / <a href="/blog/">Blog</a></nav>
+<article>
+<p class="muted">Windowsでのホームページ作成・自社製品の紹介を含みます</p>
+<h1>ホームページをオフラインで作る方法｜WindowsでHTMLを保存・確認してから公開する</h1><figure class="sca-article-visual"><img alt="Tanuki Site 開発版RC2のサンプル出力例（現行版の機能画面ではありません）" decoding="async" loading="lazy" src="/assets/sca-visual/images/editorial/site-example.jpg"/><figcaption>Tanuki Site 開発版RC2のサンプル出力例（現行版の機能画面ではありません）</figcaption></figure>
+<p>ホームページは、公開先を契約する前にパソコンの中で作れます。店の営業時間や作品紹介の文章、写真をまず自分だけで確認したい場合は、HTMLファイルを作ってブラウザーで開く方法が手軽です。編集と公開は別の作業です。</p>
+<h2>1. メモ帳で小さなページを作る（無料）</h2>
+<p>Windowsのエクスプローラーで「my-site」という新しいフォルダーを作り、メモ帳で次の例を入力します。保存時にファイル名を index.html、ファイルの種類を「すべてのファイル」、文字コードをUTF-8に設定してください。</p>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>&lt;!doctype html&gt;
+&lt;html lang="ja"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;お店の紹介&lt;/title&gt;
+  &lt;style&gt;body {font-family: sans-serif; max-width: 40rem; margin: 2rem auto; padding: 1rem;} img {max-width: 100%; height: auto;}&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;お店の紹介&lt;/h1&gt;
+  &lt;p&gt;営業時間：10時〜17時&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>保存したファイルをダブルクリックし、ブラウザーで「お店の紹介」が表示されるか確認します。文章をメモ帳で直して保存したら、ブラウザーで再読み込みします。ファイル名が index.html.txt になっていたら、拡張子を表示して修正します。</p>
+<h2>2. 写真も同じフォルダーに置く</h2>
+<p>my-siteの中に images フォルダーを作って、公開してよい写真を shop.jpg として保存します。HTMLの営業時間の下に次の一行を加えます。</p>
+<p><code>&lt;img src="images/shop.jpg" alt="お店の外観"&gt;</code></p>
+<p>写真が出ない場合はファイル名と拡張子、フォルダー名、大文字小文字を確認してください。C:から始まる自分のPC専用の場所を書かず、HTMLからの相対パスを使うと、別のPCや公開サーバーへフォルダーごと移したときも参照を保ちやすくなります。</p>
+<h2>3. 本当にオフラインで確認する</h2>
+<p>必要な写真やCSSをフォルダーに置き、ネットを切った状態でもページの文章と画像が表示されるか確認します。外部フォント、地図、動画、問い合わせフォームなどはインターネットやサーバーが必要な場合があります。ブラウザーのキャッシュで一時的に見えることもあるので、初めて開くブラウザー環境で確認すると切り分けやすくなります。JavaScriptの一部はローカルサーバーが必要です。</p>
+<h2>4. 公開前に別のフォルダーへコピーして確認</h2>
+<p>完成したmy-site全体をコピーし、元のフォルダーではなくコピーした方のindex.htmlを開きます。画像、リンク、ウィンドウを狭くしたときの表示を確認します。公開用ZIPには表示に必要なファイルだけを含め、作業メモ、個人情報、パスワード、編集用のバックアップは入れないでください。</p>
+<p>インターネットで他の人に見てもらうには、別途ホスティングへファイルをアップロードする必要があります。費用や独自ドメインの条件は各サービスで異なります。アップロード後も実際のURLを別端末で確認しましょう。オフラインで編集しただけではサイトは公開されません。</p>
+<h2>コードを書きたくない場合：Tanuki Site</h2>
+<p>上の方法で十分なら、アプリの購入は不要です。文章を直接編集しながら見た目を確認したいWindows利用者向けに、Silent Coast AssetのTanuki Siteという選択肢もあります。基本の作成・編集・保存・プレビューはAI不要で、HTML/ZIPを書き出した後に自分でホスティングへアップロードします。</p>
+<p>編集用の保存データと公開用HTML/ZIPは別です。保存データに個人情報を含む場合は暗号化保存を検討し、パスフレーズを別途保管します。任意の外部AIや自動公開は必須でも対応済みでもありません。購入前にサポートページの対応範囲と現在のMicrosoft Storeでの表示をご確認ください。</p>
+<section aria-label="自社製品の紹介" class="product"><h2 style="margin-top:0">Tanuki Site（Windows）</h2><p>国内向け買い切り製品。Microsoft Storeアプリで購入する方法・機能・制限事項を確認できます。</p><p><a class="cta" href="/tanuki-site-support.html">Tanuki Siteの購入方法と使い方</a></p></section>
+<h2>参考：MDN Web Docs</h2><ul><li><a href="https://developer.mozilla.org/ja/docs/Learn_web_development/Getting_started/Your_first_website/Creating_the_content">HTMLでコンテンツを作る基礎</a></li><li><a href="https://developer.mozilla.org/ja/docs/Learn_web_development/Getting_started/Environment_setup/Installing_software">ローカルサーバーが必要な場合</a></li><li><a href="https://developer.mozilla.org/ja/docs/Learn_web_development/Getting_started/Your_first_website/Publishing_your_website">ウェブサイトを公開する方法</a></li></ul>
+</article>
+<footer class="sca-legacy-footer"><a href="/blog/">Blogに戻る</a> · Silent Coast Asset</footer>
+</main><div class="sca-footer"><div class="sca-footer-top"><div><a class="sca-wordmark" href="/">Silent Coast<span>.</span></a><p>Silent Coast Asset株式会社 / Project Tanuki</p></div><div class="sca-footer-links"><a href="/tanuki-store.html">製品一覧</a><a href="/support.html">サポート</a><a href="/blog/">ブログ</a><a href="mailto:support@silentcoastasset.com">お問い合わせ</a></div></div><div class="sca-footer-bottom"><span>© Silent Coast Asset株式会社 / Project Tanuki</span></div></div><script src="/assets/sca-visual/language-bridge.js"></script></body></html>
