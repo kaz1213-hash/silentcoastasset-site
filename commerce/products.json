@@ -1,7 +1,7 @@
 {
   "schema_version": "tanuki-commerce-products-0.3",
   "storefront_owner": "Silent Coast Asset Co., Ltd.",
-  "updated_at": "2026-11-14",
+  "updated_at": "2026-12-05",
   "products": [
     {
       "id": "clinic-cockpit-lite",
@@ -134,6 +134,22 @@
       "cta_ja": "Microsoft Storeで見る",
       "cta_en": "View on Microsoft Store",
       "detail_url": "/tanuki-security.html",
+      "enabled": true
+    },
+    {
+      "id": "tanuki-security-android",
+      "group": "available",
+      "name": "Tanuki Security for Android",
+      "tagline_ja": "画面ロックやセキュリティ更新など5つの保護情報をまとめて確認。広告なし・アカウント不要。ウイルス駆除アプリではありません。",
+      "tagline_en": "Review five Android protection signals, including screen lock and updates. No ads or app account; not a malware removal app.",
+      "price_label_ja": "日本 ¥500・買い切り",
+      "price_label_en": "Japan ¥500 · one-time; check Google Play for local pricing",
+      "detail_url": "/tanuki-security-android.html",
+      "checkout_provider": "GOOGLE_PLAY",
+      "checkout_url_ja": "https://play.google.com/store/apps/details?id=jp.silentcoast.tanukisecurity&hl=ja&gl=JP",
+      "checkout_url_en": "https://play.google.com/store/apps/details?id=jp.silentcoast.tanukisecurity",
+      "cta_ja": "Google Playで見る",
+      "cta_en": "View on Google Play",
       "enabled": true
     },
     {
