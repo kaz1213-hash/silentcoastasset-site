@@ -1,7 +1,7 @@
 {
   "schema_version": "tanuki-commerce-products-0.3",
   "storefront_owner": "Silent Coast Asset Co., Ltd.",
-  "updated_at": "2026-12-05",
+  "updated_at": "2026-12-09",
   "products": [
     {
       "id": "clinic-cockpit-lite",
@@ -17,6 +17,22 @@
       "checkout_url_en": "https://apps.microsoft.com/detail/9PND94F9CJNF",
       "cta_ja": "Microsoft Storeで見る",
       "cta_en": "View on Microsoft Store",
+      "enabled": true
+    },
+    {
+      "id": "tanuki-ramen",
+      "group": "free",
+      "name": "TANUKI RAMEN — 食後の一杯",
+      "tagline_ja": "ラーメンを食べ終わったら、スープに浮かぶ油をひとつに。Androidで遊べるパズルゲーム。",
+      "tagline_en": "Slide the oil droplets in a bowl of ramen together. A puzzle game for Android.",
+      "price_label_ja": "Android・無料（広告あり）",
+      "price_label_en": "Android · Free with ads · Google Play Japan",
+      "detail_url": "/blog/tanuki-ramen-launch.html",
+      "checkout_provider": "GOOGLE_PLAY",
+      "checkout_url_ja": "https://play.google.com/store/apps/details?id=jp.silentcoast.tanukiramen&hl=ja&gl=JP",
+      "checkout_url_en": "https://play.google.com/store/apps/details?id=jp.silentcoast.tanukiramen&hl=ja&gl=JP",
+      "cta_ja": "Google Playで遊ぶ",
+      "cta_en": "View on Google Play",
       "enabled": true
     },
     {
