@@ -9,7 +9,8 @@ const toml = fs.readFileSync(path.join(root, 'netlify.toml'), 'utf8');
 const protectedManifest = JSON.parse(fs.readFileSync(path.join(root, 'release', 'protected-files.json'), 'utf8'));
 const canonicalStore = 'https://chromewebstore.google.com/detail/project-vault-for-chatgpt/lnndbebmjnklgammhjmgpdaijdcmighl';
 const count = (haystack, needle) => haystack.split(needle).length - 1;
-assert.equal(count(html, 'href="/go/project-vault"'), 2, 'Both JP and EN primary CTA links must use click hop');
+assert.equal(count(html, 'href="/go/project-vault"'), 4, 'JP/EN hero and purchase-decision CTAs must use the same click hop');
+assert.ok(html.includes('買う前に1分チェック') && html.includes('Is Project Vault right for you?'), 'Both buyer-decision guides must be present');
 assert.equal(count(html, 'href="' + canonicalStore + '"'), 0, 'Direct CTA links must not bypass click hop');
 assert.ok(count(html, 'target="_blank" rel="noopener noreferrer"') >= 2, 'Keep safe links and new tab');
 const sections = toml.split('[[redirects]]').slice(1);
@@ -20,4 +21,4 @@ assert.ok(matching[0].includes('status = 302'), 'Temporary redirect, not cached 
 assert.ok(matching[0].includes('force = true'), 'Avoid static shadowing');
 const digest = crypto.createHash('sha256').update(html.replace(/\r\n?/g, '\n')).digest('hex');
 assert.equal(digest, protectedManifest.protected['project-vault.html'], 'Preserve release scope protection');
-console.log('CTA_TRACKING_ROUTE_PASS 2/2 bilingual links, Netlify 302, protected hash, unchanged Store destination');
+console.log('CTA_TRACKING_ROUTE_PASS 4/4 bilingual links, Netlify 302, protected hash, unchanged Store destination');
