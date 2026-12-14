@@ -1,7 +1,7 @@
 {
   "schema_version": "tanuki-commerce-products-0.3",
   "storefront_owner": "Silent Coast Asset Co., Ltd.",
-  "updated_at": "2026-12-05",
+  "updated_at": "2026-12-14",
   "products": [
     {
       "id": "clinic-cockpit-lite",
@@ -134,6 +134,22 @@
       "cta_ja": "Microsoft Storeで見る",
       "cta_en": "View on Microsoft Store",
       "detail_url": "/tanuki-security.html",
+      "enabled": true
+    },
+    {
+      "id": "tanuki-dog-cam",
+      "group": "available",
+      "name": "TANUKI DOG CAM",
+      "tagline_ja": "首輪の下から見上げる、白柴との散歩。愛犬の写真に替えて、10秒の縦動画を保存・共有できます。",
+      "tagline_en": "Take a virtual walk with a white Shiba or use a photo of your own dog. Save and share a 10-second vertical video.",
+      "price_label_ja": "Android・日本限定・無料（広告・アプリ内購入あり）",
+      "price_label_en": "Android · Japan only · Free with ads and in-app purchases",
+      "detail_url": "/tanuki-dog-cam",
+      "checkout_provider": "GOOGLE_PLAY",
+      "checkout_url_ja": "https://play.google.com/store/apps/details?id=com.silentcoastasset.dogcam&hl=ja&gl=JP",
+      "checkout_url_en": "https://play.google.com/store/apps/details?id=com.silentcoastasset.dogcam&hl=en&gl=JP",
+      "cta_ja": "Google Playで見る",
+      "cta_en": "View on Google Play",
       "enabled": true
     },
     {

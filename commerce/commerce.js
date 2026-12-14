@@ -57,13 +57,13 @@
     if (!value) return false;
     try {
       const url = new URL(value);
-      const androidSecurity = url.hostname === 'play.google.com'
+      const allowedPlayListing = url.hostname === 'play.google.com'
         && url.pathname === '/store/apps/details'
         && url.searchParams.getAll('id').length === 1
-        && url.searchParams.get('id') === 'jp.silentcoast.tanukisecurity'
+        && ['jp.silentcoast.tanukisecurity', 'com.silentcoastasset.dogcam'].includes(url.searchParams.get('id'))
         && !url.username && !url.password && !url.port && !url.hash
         && [...url.searchParams.keys()].every(key => ['id', 'hl', 'gl'].includes(key));
-      return url.protocol === 'https:' && (SAFE_CHECKOUT_HOSTS.has(url.hostname) || androidSecurity || (url.hostname === 'silentcoastasset.com' && url.pathname === '/tanuki-site-support.html'));
+      return url.protocol === 'https:' && (SAFE_CHECKOUT_HOSTS.has(url.hostname) || allowedPlayListing || (url.hostname === 'silentcoastasset.com' && url.pathname === '/tanuki-site-support.html'));
     } catch (_) {
       return false;
     }
