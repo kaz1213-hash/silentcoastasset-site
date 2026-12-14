@@ -60,7 +60,7 @@
       const allowedPlayListing = url.hostname === 'play.google.com'
         && url.pathname === '/store/apps/details'
         && url.searchParams.getAll('id').length === 1
-        && ['jp.silentcoast.tanukisecurity', 'com.silentcoastasset.dogcam'].includes(url.searchParams.get('id'))
+        && ['jp.silentcoast.tanukisecurity', 'com.silentcoastasset.dogcam', 'jp.silentcoast.tanukiramen'].includes(url.searchParams.get('id'))
         && !url.username && !url.password && !url.port && !url.hash
         && [...url.searchParams.keys()].every(key => ['id', 'hl', 'gl'].includes(key));
       return url.protocol === 'https:' && (SAFE_CHECKOUT_HOSTS.has(url.hostname) || allowedPlayListing || (url.hostname === 'silentcoastasset.com' && url.pathname === '/tanuki-site-support.html'));
