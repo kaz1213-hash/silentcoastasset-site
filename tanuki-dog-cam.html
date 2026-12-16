@@ -6,6 +6,12 @@
 <title>TANUKI DOG CAM｜愛犬の写真で作る10秒の散歩動画 | Silent Coast Asset</title>
 <meta name="description" content="首輪の下から見上げる、ちょっと不思議な魚眼の散歩。白柴や愛犬の写真で遊び、10秒の縦動画を保存・共有できる日本向けAndroidアプリです。">
 <link rel="canonical" href="https://silentcoastasset.com/tanuki-dog-cam">
+<link rel="alternate" hreflang="ja" href="https://silentcoastasset.com/tanuki-dog-cam">
+<link rel="alternate" hreflang="en" href="https://silentcoastasset.com/tanuki-dog-cam-en">
+<link rel="alternate" hreflang="x-default" href="https://silentcoastasset.com/tanuki-dog-cam-en">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/dog-cam/icon.webp">
 <meta property="og:title" content="うちの子、顔近すぎ。｜TANUKI DOG CAM">
 <meta property="og:image" content="https://silentcoastasset.com/assets/dog-cam/front.webp">
@@ -55,10 +61,18 @@ nav,nav div{gap:12px}.logo{font-size:21px}nav button{padding:5px 10px}
 h1{font-size:clamp(42px,12.6vw,66px);margin:19px 0 15px}
 .cta{margin-top:18px}.info{padding:40px 0}.steps{grid-template-columns:1fr;gap:25px;margin-top:24px}footer{gap:12px}
 }
+#media{display:grid;grid-template-columns:1fr minmax(230px,320px);align-items:center;gap:32px;border-bottom:1px solid var(--line)}
+#media video{display:block;width:100%;border-radius:22px;background:#101916}
+#media h2{font-family:Georgia,serif;margin:12px 0}
+#media a{display:inline-block;padding:10px 0;margin-right:18px;font-weight:600}
+#lang{border:1px solid var(--line);border-radius:2em;padding:5px 13px;white-space:nowrap}
+#scene{aspect-ratio:9/16;object-fit:contain}
+@media(max-width:760px){#media{grid-template-columns:1fr;gap:18px}#media video{max-width:320px;justify-self:center}}
+@media(max-width:390px){nav{flex-wrap:wrap;font-size:13px}nav div{gap:8px}.logo{font-size:19px}#lang{padding:4px 9px}.preview button{min-width:0;flex:1}.app{font-size:14px}}
 </style>
 </head>
 <body>
-<nav><a class="logo" href="/">Silent Coast.</a><div><a href="/tanuki-store">Tanuki Store</a><button id="lang" type="button">EN</button></div></nav>
+<nav><a class="logo" href="/">Silent Coast.</a><div><a href="/tanuki-store">Tanuki Store</a><a id="lang" href="/tanuki-dog-cam-en" lang="en">EN</a></div></nav>
 <main>
 <section class="hero">
 <div>
@@ -119,17 +133,11 @@ function setView(button){
  views.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
 }
 views.forEach(b=>b.onclick=()=>setView(b));
-function language(en){
- root.lang=en?'en':'ja'; toggle.textContent=en?'日本語':'EN';
- toggle.setAttribute('aria-label',en?'日本語に切り替える':'Switch to English');
- setView(document.querySelector('[aria-pressed=true]'));
+toggle.addEventListener('click',()=>{try{localStorage.setItem('sca-lang',root.lang==='ja'?'en':'ja')}catch{}});
+const currentURL=new URL(location.href);
+let preferred='ja';try{preferred=localStorage.getItem('sca-lang')||'ja'}catch{}
+if ((currentURL.searchParams.get('lang')||preferred)==='en') {
+ currentURL.pathname='/tanuki-dog-cam-en'; currentURL.searchParams.delete('lang'); location.replace(currentURL);
 }
-const url=new URL(location.href);
-let preferred='ja';try{preferred=localStorage.getItem('sca-lang')}catch{}
-language((url.searchParams.get('lang')||preferred)==='en');
-toggle.onclick=()=>{
- language(root.lang!=='en');url.searchParams.set('lang',root.lang);url.hash=location.hash;
- history.replaceState(null,'',url);try{localStorage.setItem('sca-lang',root.lang)}catch{}
-};
 </script>
 </body></html>
