@@ -10,3 +10,4 @@
 /scripts/site-release-gate.cjs text eol=lf
 /tests/site-http-smoke.cjs text eol=lf
 /release/protected-files.json text eol=lf
+/assets/dog-cam/en/wordmark.svg text eol=lf
