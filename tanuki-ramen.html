@@ -71,7 +71,7 @@ h1{font-size:clamp(42px,5.5vw,72px)}.ja h1{font-size:clamp(38px,5.35vw,74px)}
 <div class="ja">
 <h1>完食のあとは、<br>完油。</h1>
 <p class="lead">麺を食べ終わった丼に、金色の粒がぷかぷか。指でそっと動かして、全部の油をひとつに集めてみませんか。スープは醤油、塩、味噌から選べます。</p>
-<a class="cta" href="https://play.google.com/store/apps/details?id=jp.silentcoast.tanukiramen&amp;hl=ja&amp;gl=JP">Google Playで遊ぶ</a>
+<a class="cta" href="https://play.google.com/store/apps/details?id=jp.silentcoast.tanukiramen&amp;hl=ja">Google Playで遊ぶ</a>
 <small>Android・無料 ｜ 日本語・英語 ｜ 任意の動画広告あり</small></div>
 <div class="en" lang="en">
 <h1>One bowl.<br>One last drop.</h1>
@@ -99,12 +99,14 @@ h1{font-size:clamp(42px,5.5vw,72px)}.ja h1{font-size:clamp(38px,5.35vw,74px)}
 <div class="ja"><h2>遊び方・よくある質問</h2>
 <details><summary>日本語と英語を切り替えるには？</summary><p>ゲーム画面上部の言語ボタンをタップします。選んだ言語は次に開いたときも引き継がれます。ボタンが見当たらない場合は、Google Playでアプリの更新をご確認ください。</p></details>
 <details><summary>パズルの手数が足りません。</summary><p>練習モードをオンにすると、手数を気にせず試せます。指での操作が難しい場合は、画面下の矢印でも動かせます。</p></details>
+<details><summary>広告の設定を変更するには？</summary><p>バージョン1.1.1以降では、画面上部の盾のボタンからプライバシーポリシーを開けます。お住まいの地域などに応じて、広告の設定を変更するボタンも表示されます。</p></details>
 <details><summary>ヒントを見るには？</summary><p>パズル画面の「ヒント」を選び、画面の案内に従ってください。ヒントや再挑戦のための動画広告は、見るかどうかを自分で選べます。</p></details>
 <p class="extra"><a href="/blog/tanuki-ramen-launch">公開のお知らせと開発のきっかけ</a></p>
-<a class="cta" href="https://play.google.com/store/apps/details?id=jp.silentcoast.tanukiramen&amp;hl=ja&amp;gl=JP">Google Playで見る</a></div>
+<a class="cta" href="https://play.google.com/store/apps/details?id=jp.silentcoast.tanukiramen&amp;hl=ja">Google Playで見る</a></div>
 <div class="en"><h2>Help and FAQs</h2>
 <details><summary>How do I switch languages?</summary><p>Tap the language button at the top of the game to switch between English and Japanese. Your choice is saved. If the button is missing, check Google Play for an update.</p></details>
 <details><summary>What if I run out of moves?</summary><p>Turn on Practice in Puzzle mode to try a stage without a move limit. The arrows below the bowl also work if you prefer tapping to swiping.</p></details>
+<details><summary>Where are the privacy controls?</summary><p>In version 1.1.1 or later, tap the shield at the top of the screen. You can read the privacy policy and, where applicable, manage your ad privacy choices.</p></details>
 <details><summary>How do I get a hint?</summary><p>Tap Hint in Puzzle mode and follow the instructions. You can choose whether to watch a rewarded ad for a hint or another try.</p></details>
 <a class="cta" href="https://play.google.com/store/apps/details?id=jp.silentcoast.tanukiramen&amp;hl=en">View on Google Play</a></div>
 <p class="extra"><a href="mailto:support@silentcoastasset.com?subject=TANUKI%20RAMEN">support@silentcoastasset.com</a></p>
@@ -123,7 +125,7 @@ function setView(button){
 views.forEach(b=>b.onclick=()=>setView(b));
 const jpTitle=document.title;
 function language(en){
- root.lang=en?'en':'ja'; toggle.textContent=en?'日本語':'EN';
+ root.lang=en?'en':'ja'; document.querySelector('footer a[href*=privacy]').hash=root.lang; toggle.textContent=en?'日本語':'EN';
  document.title=en?'TANUKI RAMEN | 100 sliding puzzles | Silent Coast Asset':jpTitle;
  toggle.setAttribute('aria-label',en?'日本語に切り替える':'Switch to English');
  setView(document.querySelector('[aria-pressed=true]'));
