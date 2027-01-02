@@ -11,3 +11,7 @@
   to = "https://chromewebstore.google.com/detail/project-vault-for-chatgpt/lnndbebmjnklgammhjmgpdaijdcmighl"
   status = 302
   force = true
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
