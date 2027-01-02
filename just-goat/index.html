@@ -437,6 +437,31 @@ header .siteHome{z-index:3}
  header .siteHome{font-size:11px;gap:2px}
 }
 @media(orientation:landscape) and (max-height:540px){.boardHead .siteHome{min-height:30px}}
+
+#census{display:none;position:absolute;right:max(4vw,env(safe-area-inset-right));top:calc(4vh + 56px);font:600 13px/1.4 Arial,'Yu Gothic UI',sans-serif;white-space:nowrap;border:1px solid #ffedc854;color:#fff9ed;background:#102124c9;border-radius:24px;gap:9px;padding:0 14px;min-height:40px;z-index:2}
+body[data-mode=intro]:not(.logOpen) #census{display:flex}
+#census strong{font:bold 19px Georgia,serif;color:#ffcf74;margin:0 .28em;font-variant-numeric:tabular-nums}
+#census .more{border:1px solid #fff9;line-height:14px;width:16px;border-radius:50%;font-family:Georgia,serif}
+#census:not([data-state=ready]) .total,#census:not([data-state=loading]) .unknown,#census:not([data-state=offline]) .unavailable{display:none}
+#census-info{pointer-events:auto;max-height:85dvh;max-width:min(435px,92vw);background:#11282e;color:#fff9e8;border:1px solid #dbc79670;border-radius:16px;touch-action:pan-y;padding:22px;text-shadow:none;font:14px/1.75 'Yu Gothic UI',sans-serif}
+#census-info::backdrop{background:#05141bbd}
+#census-info h3{margin:0;font-size:21px;color:#ffda95}
+#census-info label{display:flex;align-items:center;gap:8px;min-height:46px;cursor:pointer}
+#count-off{width:19px;height:19px;accent-color:#ffc774;flex-shrink:0}
+#census-info button{background:#ffcf7d;color:#102323;font-weight:bold;min-height:44px;border-radius:9px;width:100%;margin-top:10px}
+@media(max-aspect-ratio:1/1){#census{top:auto;right:auto;left:6vw;bottom:calc(13% + 56px);font-size:12px}}
+@media(orientation:landscape) and (max-width:1000px){#census{top:calc(4vh + 48px);font-size:11px;min-height:35px;padding:0 10px;gap:5px}#census strong{font-size:16px}}
+
+@media(orientation:landscape) and (max-width:720px){
+ #title{top:50%}
+ #census{top:auto;bottom:calc(1vh + 47px);right:4vw}
+}
+@media(max-height:400px) and (orientation:landscape) and (max-width:620px){
+ #title .action button{height:34px;font-size:12px;padding:0 9px}
+ #title h1{margin:0 0 6px}
+ #stages{margin-bottom:3px}
+ #explain{margin:3px 0}
+}
 </style>
 <body data-mode="intro">
 <canvas></canvas><div id="wash"></div><div id="frame">
@@ -464,6 +489,15 @@ header .siteHome{z-index:3}
  </div>
  <div id="pmodal" hidden><div class="pbox"><div id="pcard"></div></div></div>
 </section>
+<button type="button" id="census" data-state="loading" aria-haspopup="dialog" aria-controls="census-info"><span class="total">これまでに<strong id="censusNum">—</strong>人が山羊になりました</span><span class="unknown">山羊の人数を集計中</span><span class="unavailable">山羊の人数を取得できません</span><span aria-hidden="true" class="more">i</span></button>
+<dialog id="census-info" aria-labelledby="count-title"><form method="dialog">
+<h3 id="count-title">山羊の数え方</h3>
+<p>初めてレースを始めたとき、またはパズルで最初の一手を動かしたときに、ブラウザごとに1人と数えます。お手本・リプレイ・図鑑は対象外です。</p>
+<p>2027年1月2日の計測開始以降の累計です。別の端末やブラウザで遊んだり、保存データを消したりすると、別の人として数えることがあります。</p>
+<p>遊んだコースや結果、再訪、Xからのアクセスを集計します。ブラウザに初回判定などを保存し、集計先に種別とプレイごとのランダムな番号を送ります。名前やSNSのアカウントは送りません。</p>
+<label><input id="count-off" type="checkbox">このブラウザでは今後の計測をオフにする</label>
+<button type="submit">閉じる</button>
+</form></dialog>
 <section id="title"><div class="kicker">最後尾からの追走　/　60 SEC</div><h1>JUST <br>GOAT<em>.</em></h1><h2>そこに草があるから。</h2><div id="stages"><button id="ridge"><b>01</b> 谷越え</button><button id="steps"><b>02</b> 十八段の崖</button><button id="wallStage"><b>03</b> 絶壁渡り</button><button id="damStage"><b>04</b> 塩のダム</button></div><div id="personal"></div><div id="explain"></div><div class="action"><button class="start" id="play">群れと走る <span>→</span></button><button class="other" id="demo">▷　お手本</button><button class="other" id="records">スコア表</button></div></section>
 <footer id="foot"><div class="pc"><kbd>←</kbd><kbd>→</kbd> 移動　　 <kbd>↑</kbd> 加速　　 <kbd>↓</kbd> 減速　　 <kbd>SPACE</kbd> ジャンプ</div><div class="mobile">左右で移動　／　JUMP で跳ぶ</div><button class="seed" title="次のコースを生成" id="new"><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3c5 0 7-12 12-12h3m-3-3 3 3-3 3"/></svg><span id="route"></span>　別の崖へ</button></footer>
 <div id="hud" hidden><div id="clock" class="count"></div><div class="course"><div class="line"><span id="dist"></span><span id="score"></span></div><div class="track" id="track"><div id="bar"></div></div></div></div>
@@ -864,7 +898,7 @@ function event(type){scoreEvent(type);
 function step(d,auto=false){
  if(done)return;
 
- simulate(d,auto);logRace();
+ simulate(d,auto);if(!auto&&missed)census.fall();logRace();
  if(capturing)recordStep()
 }
 function simulate(d,auto=false){
@@ -3402,7 +3436,7 @@ function pStand(face=-2.37,other=2.34){
  p.arc=null;p.hint=null
 }
 function pRestart(){
- let p=puz;p.state=freshP(p.b);p.past=[];p.dialog='';p.won=false;pStand();pUpdate()
+ let p=puz;p.countAttempt=null;p.state=freshP(p.b);p.past=[];p.dialog='';p.won=false;pStand();pUpdate()
 }
 function pUndo(){
  let p=puz;if(!p.past.length)return;
@@ -3418,6 +3452,7 @@ function pJump(d){
  if(!q){
   $('pguide').textContent=b.edges[s.at][d]===b.flag&&!b.mode?'まだ塩が残ってるで。全部集めてから旗へ。':b.mode===2?'2匹とも動けません。別の方向へ。':'そこには進めません。別の方向へ。';foley('deny');return
  }
+ census.move(p);
  let start=pPos(s.at),target=pPos(q.at),long=b.tiles[s.at]==='B',ice=b.mode===1;
  let distance=abs(q.at-s.at);if(distance>=b.w)distance/=b.w;
  let movers=[[p.goat,start,target,s.at!==q.at]];
@@ -3447,7 +3482,7 @@ function pTick(d){
   for(let [g,,,move] of a.movers)if(move)g.land=.23;
   foley('land');if(p.state.salt!==old.salt)foley('mineral');
   if(clearedP(p.b,p.state)){
-   p.won=true;foley('goal');let n=p.b.n;
+   p.won=true;census.solve(p);foley('goal');let n=p.b.n;
    p.old=pbook.best[n]||Infinity;pbook.best[n]=min(p.old,p.past.length);pSave();p.dialog='win'
   }
   pUpdate()
@@ -3691,6 +3726,7 @@ function home(n,stage=descent,vertical=wall,uphill=dam){
  loadRecords();personalLine();$('play').innerHTML=dam?'群れと登る　→':'群れと走る　→';mode('intro');render()
 }
 function startRun(ai){
+ census.start(ai?0:stageId());
  reset(seed);loadRecords();auto=ai;startTape();nextHoof=until=0;mode('run');sound();hud()
 }
 function pause(){
@@ -3701,6 +3737,7 @@ function pause(){
  $('again').textContent='再開　→'
 }
 function end(){
+ if(!auto)census.finish(won);
  capturing=false;remember();finishRecord();mode('end');$('label').textContent=(auto?'DEMO　/　':'')+$('route').textContent;
  displayResult()
 }
@@ -3785,6 +3822,7 @@ $('pause').onclick=pause;$('again').onclick=()=>scene==='pause'?pause():startRun
 let controls={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',KeyA:'left',KeyD:'right',KeyW:'up',KeyS:'down',Space:'jump'};
 function input(k,on){if(scene!=='run'||auto)return;if(wall){if(k==='jump'&&on)lick();if(on&&(k==='left'||k==='right'))pick(k==='left'?-1:1);return}if(k==='jump'&&on)jump();keys[k]=on}
 addEventListener('keydown',e=>{
+ if($('census-info').open)return;
  if(scene==='album'){if(studying&&e.code==='Space'){e.preventDefault();$('freeze9').click();return}let btn={ArrowRight:'gnext',ArrowLeft:'gprev',Escape:'gexit',KeyZ:'gzoom'}[e.code];if(btn){e.preventDefault();$(btn).click()}return}
  if(scene==='savor'){if(['Space','Enter','Escape'].includes(e.code)){e.preventDefault();if(!e.repeat)skip14()}return}
  if(scene==='puzzle'){pKeys(e);return}
@@ -3804,6 +3842,131 @@ for(let b of document.querySelectorAll('[data-key]')){
 canvas.onpointerdown=()=>{if(!drive16.enabled)input('jump',true)};canvas.onpointerup=()=>{if(!drive16.enabled)input('jump',false)};
 addEventListener('blur',()=>{release();if(scene==='replay'&&!pausedFilm&&!window.freeze)pauseFilm();if(scene==='run'&&!window.freeze)pause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&scene==='run')pause()});
+const census=(()=>{
+ const api='/api/just-goat', button=document.getElementById('census'), info=document.getElementById('census-info');
+ const storageKey='justgoat.count.v1', offKey=storageKey+'.off', queueKey=storageKey+'.pending.';
+ const isTest=location.hostname==='127.0.0.1';
+ const skip=location.protocol==='file:'||(!isTest&&(navigator.webdriver||window.freeze));
+ let voluntary=false, session={}, known=-1, race=null, touchedX=false;
+ const jobs=new Map();
+ function optedOut(){
+   try{return voluntary||localStorage.getItem(offKey)==='1'}catch{return voluntary}
+ }
+ function sourceX(){
+   try{
+     const q=new URLSearchParams(location.search);
+     return /^(x|twitter)$/i.test(q.get('src')||q.get('utm_source')||'')||
+       /(^|\.)(x\.com|twitter\.com|t\.co)$/i.test(new URL(document.referrer||location.origin).hostname);
+   }catch{return false}
+ }
+ const fromX=sourceX();
+ function display(data){
+   const n=data?.players;
+   if(Number.isSafeInteger(n)&&n>=0&&n>=known){
+     known=n;document.getElementById('censusNum').textContent=n.toLocaleString('ja-JP');
+     button.dataset.state='ready';
+   }
+ }
+ async function refresh(){
+   if(location.protocol==='file:')return;
+   try{
+     const r=await fetch(api,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(9000)});
+     if(!r.ok)throw Error();display(await r.json());
+   }catch{if(known<0)button.dataset.state='offline'}
+ }
+ function deliver(key){
+   if(skip||optedOut()||jobs.has(key))return;
+   const local=queueKey+key;
+   try{localStorage.setItem(local,String(Date.now()))}catch{}
+   async function send(){
+     for(let i=0;i<3;i++){
+       if(i)await new Promise(ok=>setTimeout(ok,i*3200));
+       if(optedOut())return;
+       try{
+         const r=await fetch(api,{method:'POST',body:key,headers:{'X-Goat':'1'},keepalive:true,
+           credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(9500)});
+         if(r.ok||[400,403,413].includes(r.status)){
+           if(r.status===200)display(await r.json());
+           try{localStorage.removeItem(local)}catch{}
+           return;
+         }
+         if(r.status===429)return;
+       }catch{}
+     }
+   }
+   jobs.set(key,send().finally(()=>jobs.delete(key)));
+ }
+ function pending(clear=false){
+   try{
+     const now=Date.now();
+     for(const k of Object.keys(localStorage).filter(k=>k.startsWith(queueKey))){
+       if(clear||now-Number(localStorage.getItem(k))>86400000)localStorage.removeItem(k);
+       else deliver(k.slice(queueKey.length));
+     }
+   }catch{}
+ }
+ function withState(fn){
+   const work=()=>{
+     if(skip||optedOut())return;
+     try{session=JSON.parse(localStorage.getItem(storageKey))||session}catch{}
+     fn(session);
+     try{localStorage.setItem(storageKey,JSON.stringify(session))}catch{}
+   };
+   if(navigator.locks)navigator.locks.request(storageKey,work).catch(()=>{});
+   else work();
+ }
+ const id=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
+ function begin(stage){
+   if(skip||optedOut())return null;
+   const attempt={suffix:stage+(fromX&&!touchedX?'x':'n')+'/'+id()};
+   touchedX=true;
+   withState(s=>{
+     const now=Date.now();
+     const first=!s.last, again=!first&&!s.returned&&now-s.last>=1800000;
+     const kind=first?'first':again?'again':'play';
+     deliver(kind+'/'+attempt.suffix);
+     s.last=now;if(again)s.returned=true;
+   });
+   return attempt;
+ }
+ function mark(a,type){
+   if(!a||a[type]||a.done||optedOut())return;
+   a[type]=true;
+   if(type==='win'||type==='timeout')a.done=true;
+   deliver(type+'/'+a.suffix);
+   if(type==='win'&&a.suffix[0]==='4')withState(s=>{
+     if(!s.salt){deliver('salt/'+a.suffix);s.salt=true}
+   });
+ }
+ function setOption(){document.getElementById('count-off').checked=optedOut()}
+ button.onclick=()=>{setOption();info.showModal()};
+ document.getElementById('count-off').onchange=e=>{
+   voluntary=e.target.checked;
+   try{localStorage.setItem(offKey,voluntary?'1':'0')}catch{}
+   if(voluntary){pending(true);race=null}
+ };
+ function visit(){
+   if(!document.hidden){
+     document.removeEventListener('visibilitychange',visit);
+     if(fromX&&!skip&&!optedOut())deliver('visit/0x/'+id());
+   }
+ }
+ if(document.hidden)document.addEventListener('visibilitychange',visit);else visit();
+ if(!skip){pending();window.addEventListener('online',()=>{pending();refresh()})}
+ let lastRefresh=Date.now();
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastRefresh>60000){lastRefresh=Date.now();refresh()}});
+ refresh();
+ window.addEventListener('pageshow',e=>{if(e.persisted)refresh()});
+ return {
+   start(stage){race=stage?begin(stage):null},
+   fall(){mark(race,'fall')},
+   finish(won){mark(race,won?'win':'timeout');race=null},
+   move(p){if(!p.countAttempt)p.countAttempt=begin(kindP+5)},
+   solve(p){mark(p.countAttempt,'win')},
+   refresh
+ };
+})();
+
 initStudio();initPuzzle();initBoard();icon();home(726,false,false,false);setup16();bind16();requestAnimationFrame(tick);
 if(!window.freeze&&window.requestIdleCallback){
  let i=1;
