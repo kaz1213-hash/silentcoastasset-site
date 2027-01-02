@@ -59,7 +59,7 @@ html:not(.motion-enabled) .reel{height:auto}html:not(.motion-enabled) .stage{pos
 <h2 id="games-title"><span class="lang lang-ja">無料ゲーム</span><span class="lang lang-en">Free games</span></h2>
 <p class="game-copy"><span class="lang lang-ja">30匹の山羊と断崖絶壁。<br>谷を跳び越え、ダムを登る。<br>そこに塩があるから。</span><span class="lang lang-en">Thirty goats. One sheer cliff.<br>Leap across a ravine. Scale a dam.<br>All for a lick of salt.</span></p>
 <a class="game-start" href="/just-goat/"><span class="lang lang-ja">JUST GOAT. で遊ぶ</span><span class="lang lang-en">Play JUST GOAT.</span><span aria-hidden="true">→</span></a>
-<p class="game-hint"><span class="lang lang-ja">スマホ・PC対応　/　インストール不要</span><span class="lang lang-en">Mobile &amp; desktop · No install · Japanese only</span></p></div>
+<p class="game-hint"><span class="lang lang-ja">スマホ・PC対応　/　インストール不要</span><span class="lang lang-en">Mobile &amp; desktop · No install · English &amp; Japanese</span></p></div>
 <a class="game-cover" href="/just-goat/"><img src="/just-goat/cover.jpg" alt="JUST GOAT." width="1200" height="630" loading="lazy" decoding="async"></a>
 </section><section class="work-section page-width" id="worlds"><div class="section-heading"><div><p class="section-note"><span class="lang lang-ja">研究開発</span><span class="lang lang-en">Research &amp; development</span></p><h2><span class="lang lang-ja">つくっている世界。</span><span class="lang lang-en">Worlds in the making.</span></h2></div><p class="lang lang-ja">いずれも開発中の作品です。</p><p class="lang lang-en">These are works in development.</p></div><div class="work-mosaic"><article class="work-primary"><img alt="Living Aquarium 水族館試作画面" loading="lazy" src="/assets/sca-visual/images/fish.jpg"/><div class="work-name"><h3>Living Aquarium</h3><p class="lang lang-ja">デジタル水景の研究</p><p class="lang lang-en">Digital aquarium research</p></div></article><div class="work-secondary"><article><img alt="World Engine 仮想世界試作画面" loading="lazy" src="/assets/sca-visual/images/world.jpg"/><div class="work-name"><h3>World Engine</h3><p class="lang lang-ja">歩ける仮想世界の研究</p><p class="lang lang-en">Explorable virtual environments</p></div></article><article><img alt="Earth Guard ゲーム試作画面" loading="lazy" src="/assets/sca-visual/images/battle.jpg"/><div class="work-name"><h3>Earth Guard</h3><p class="lang lang-ja">実在の街を舞台にしたゲーム開発</p><p class="lang lang-en">Game development in a real city</p></div></article></div></div></section><section aria-labelledby="beetle-title" class="beetle-exhibit" id="beetles"><div class="page-width beetle-inner">
 <header class="beetle-heading"><div><p class="beetle-kicker">TANUKI / Form &amp; colour</p><h2 id="beetle-title">Jewel Beetles<span>.</span></h2><p class="beetle-subhead"><span class="lang lang-ja">模様昆虫</span><span class="lang lang-en">Patterned insects</span></p></div><div class="beetle-intro"><p><span class="lang lang-ja">自然のかたちに、架空の模様を。</span><span class="lang lang-en">Patterns imagined, forms inspired by nature.</span></p><p><span class="lang lang-ja">9種類のオリジナルデザインを立体化する、色彩と3D造形の研究。</span><span class="lang lang-en">Nine original designs, exploring colour and three-dimensional form.</span></p></div></header>
@@ -96,6 +96,15 @@ html:not(.motion-enabled) .reel{height:auto}html:not(.motion-enabled) .stage{pos
  gallery.dataset.gallery='ready';
 })();
 </script><script src="/commerce/commerce.js?v=20261108-store"></script><script src="/assets/sca-visual/language-bridge.js"></script><script>
+function syncGoatLinks(){
+  const en=document.documentElement.lang==='en';
+  const path=en?'/just-goat/en/':'/just-goat/';
+  document.querySelectorAll('#games .game-start,#games .game-cover').forEach(a=>a.href=path);
+  const cover=document.querySelector('#games .game-cover img');
+  if(cover)cover.src=path+'cover.jpg';
+}
+syncGoatLinks();
+new MutationObserver(syncGoatLinks).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 /* Keep the games anchor in view as the animated opening reel takes its final height. */
 if(location.hash==='#games'){
   const games=document.getElementById('games');
