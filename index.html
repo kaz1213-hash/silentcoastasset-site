@@ -95,4 +95,21 @@ html:not(.motion-enabled) .reel{height:auto}html:not(.motion-enabled) .stage{pos
  views.forEach(b=>b.addEventListener('click',()=>{view=b.dataset.view;update()}));
  gallery.dataset.gallery='ready';
 })();
-</script><script src="/commerce/commerce.js?v=20261108-store"></script><script src="/assets/sca-visual/language-bridge.js"></script></body></html>
+</script><script src="/commerce/commerce.js?v=20261108-store"></script><script src="/assets/sca-visual/language-bridge.js"></script><script>
+/* Keep the games anchor in view as the animated opening reel takes its final height. */
+if(location.hash==='#games'){
+  const games=document.getElementById('games');
+  const events=new AbortController();
+  const stop=()=>events.abort();
+  for(const type of ['pointerdown','wheel','keydown','touchstart','hashchange'])
+    window.addEventListener(type,stop,{once:true,passive:true,signal:events.signal});
+  function alignGameSection(){
+    if(!events.signal.aborted && location.hash==='#games')
+      games.scrollIntoView({block:'start',behavior:'instant'});
+  }
+  alignGameSection();
+  window.addEventListener('pageshow',()=>{
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{alignGameSection();stop()}));
+  },{once:true,signal:events.signal});
+}
+</script></body></html>
