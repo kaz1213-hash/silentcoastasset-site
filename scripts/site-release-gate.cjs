@@ -4,7 +4,7 @@
 // Usage: node scripts/site-release-gate.cjs seal|build|verify [STAGE_PATH]
 const fs=require('fs'),path=require('path'),crypto=require('crypto');
 const root=path.resolve(__dirname,'..'),manifestFile=path.join(root,'release','protected-files.json');
-const allowedDirs=['assets','blog','commerce','core-proof','media','fairvalue'];
+const allowedDirs=['assets','blog','commerce','core-proof','media','fairvalue','just-goat'];
 const rootFiles=new Set(['.nojekyll','_headers','_redirects','index.html','robots.txt','sitemap.xml','pages-health.txt']);
 function publicName(s){return rootFiles.has(s)||allowedDirs.includes(s)||/\.(html|txt|xml|webmanifest)$/.test(s)&&!s.startsWith('WORK_');}
 function fileHash(buf){return crypto.createHash('sha256').update(buf).digest('hex')}
